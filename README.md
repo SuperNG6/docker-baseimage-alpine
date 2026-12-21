@@ -65,6 +65,9 @@ bash .github/scripts/test-version-check.sh
 
 <!-- releases -->
 
+### 2026-12-21 更新
+Alpine v3.25.1
+
 ### 2026-12-07 更新
 Alpine v3.25.0
 
