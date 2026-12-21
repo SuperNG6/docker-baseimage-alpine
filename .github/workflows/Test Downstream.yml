@@ -1,0 +1,53 @@
+name: 测试 docker-aria2 s6 v2 兼容 s6 v3
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "install.sh"
+      - "root/**"
+      - ".github/scripts/test-base-contract.sh"
+      - ".github/scripts/test-docker-aria2-s6v3-startup.sh"
+      - ".github/workflows/Test Downstream.yml"
+      - ".github/workflows/test-s6v3-candidate.yml"
+      - ".github/workflows/publish-s6v3.yml"
+      - ".github/workflows/version-check.sh"
+      - ".github/scripts/test-version-check.sh"
+      - "version.txt"
+      - "patch/**"
+      - "s6-v2.sha256"
+      - ".github/scripts/publish-manifests.sh"
+      - ".github/workflows/update-readme.sh"
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - "install.sh"
+      - "root/**"
+      - ".github/scripts/test-base-contract.sh"
+      - ".github/scripts/test-docker-aria2-s6v3-startup.sh"
+      - ".github/workflows/Test Downstream.yml"
+      - ".github/workflows/test-s6v3-candidate.yml"
+      - ".github/workflows/publish-s6v3.yml"
+      - ".github/workflows/version-check.sh"
+      - ".github/scripts/test-version-check.sh"
+      - "version.txt"
+      - "patch/**"
+      - "s6-v2.sha256"
+      - ".github/scripts/publish-manifests.sh"
+      - ".github/workflows/update-readme.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/scripts/test-version-check.sh
+
+  test:
+    uses: ./.github/workflows/test-s6v3-candidate.yml
